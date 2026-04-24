@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= course.title %> - Glaze</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen">
+    <div class="max-w-5xl mx-auto p-6">
+        <nav class="mb-8">
+            <a href="/secure/user" class="text-slate-500 hover:text-indigo-600 font-medium">Dashboard</a>
+            <span class="mx-2 text-slate-300">/</span>
+            <span class="text-slate-900 font-bold"><%= course.title %></span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Header -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h1 class="text-3xl font-bold text-slate-900 mb-4"><%= course.title %></h1>
+                    <p class="text-slate-600 text-lg leading-relaxed"><%= course.description %></p>
+                </div>
+
+                <!-- Content List -->
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">Course Content</h2>
+                    <% if (contents && contents.length > 0) { %>
+                        <div class="space-y-4">
+                            <% contents.forEach((item, index) => { %>
+                                <div class="bg-white p-5 rounded-xl border border-slate-100 flex items-center gap-4 hover:shadow-md transition">
+                                    <div class="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-400">
+                                        <%= index + 1 %>
+                                    </div>
+                                    <div class="flex-grow">
+                                        <h3 class="font-bold text-slate-900"><%= item.title %></h3>
+                                        <p class="text-sm text-slate-500 line-clamp-1"><%= item.description %></p>
+                                    </div>
+                                    <a href="<%= item.contentUrl || '#' %>" target="_blank" class="bg-indigo-50 text-indigo-600 px-4 py-2 rounded-lg text-sm font-bold hover:bg-indigo-100">View</a>
+                                </div>
+                            <% }) %>
+                        </div>
+                    <% } else { %>
+                        <div class="bg-slate-100 p-8 rounded-xl text-center border-2 border-dashed border-slate-200">
+                            <p class="text-slate-400">No content has been uploaded for this course yet.</p>
+                        </div>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="font-bold text-slate-900 mb-4">Course Info</h3>
+                    <p class="text-sm text-slate-500 mb-2 uppercase font-bold">Instructor</p>
+                    <p class="text-slate-900 font-medium mb-4"><%= course.user ? course.user.name : 'Unknown' %></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course - Glaze</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-6">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-lg border border-slate-100 overflow-hidden">
+        <div class="bg-indigo-600 p-8 text-white">
+            <h1 class="text-2xl font-bold">Create New Course</h1>
+            <p class="text-indigo-100 opacity-80">Launch your expertise into the world.</p>
+        </div>
+        
+        <form action="/course/add" method="POST" class="p-8 space-y-6">
+            <div>
+                <label class="block text-slate-700 text-sm font-bold mb-2">Course Title</label>
+                <input type="text" name="title" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none border-slate-200" placeholder="e.g. Master Node.js in 30 Days" required>
+            </div>
+            
+            <div>
+                <label class="block text-slate-700 text-sm font-bold mb-2">Description</label>
+                <textarea name="description" rows="4" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none border-slate-200" required></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-slate-700 text-sm font-bold mb-2">Category</label>
+                    <input type="text" name="category" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none border-slate-200" placeholder="Development, Business, etc.">
+                </div>
+                <div>
+                    <label class="block text-slate-700 text-sm font-bold mb-2">Price ($)</label>
+                    <input type="number" name="price" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none border-slate-200" placeholder="0 for Free">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-slate-700 text-sm font-bold mb-2">Thumbnail URL</label>
+                <input type="text" name="thumbnail" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none border-slate-200" placeholder="https://image-link.com/photo.jpg">
+            </div>
+
+            <div class="flex gap-4 pt-4 border-t border-slate-100">
+                <button type="submit" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-indigo-700 transition">Create Course</button>
+                <a href="/secure/admin" class="px-8 py-3 rounded-lg font-bold text-slate-500 hover:bg-slate-50 transition">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

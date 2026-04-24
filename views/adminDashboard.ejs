@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Glaze</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen p-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 bg-white p-6 rounded-xl shadow-sm">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-900">Admin Dashboard</h1>
+                <p class="text-slate-500">Welcome back, <%= admin.name %></p>
+            </div>
+            <div class="flex gap-3">
+                <a href="/course/add" class="bg-orange-400 hover:bg-orange-500 text-white px-4 py-2 rounded-lg font-medium">Add Course</a>
+                <a href="/secure/create" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg font-medium">Add Instructor</a>
+                <a href="/auth/logout" class="bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg font-medium">Logout</a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Users List -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-100">
+                <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-slate-800">Students</h2>
+                    <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2 py-1 rounded-full"><%= users.length %></span>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    <% users.forEach(user => { %>
+                        <div class="px-6 py-4 flex justify-between items-center">
+                            <div>
+                                <p class="font-semibold text-slate-900"><%= user.name %></p>
+                                <p class="text-sm text-slate-500"><%= user.email %></p>
+                            </div>
+                            <div class="flex gap-2">
+                                <% if (user.isDeleted) { %>
+                                    <form action="/secure/restore-user" method="POST">
+                                        <input type="hidden" name="id" value="<%= user._id %>">
+                                        <button class="text-emerald-600 hover:text-emerald-700 text-sm font-bold">Restore</button>
+                                    </form>
+                                <% } else { %>
+                                    <form action="/secure/delete-user" method="POST">
+                                        <input type="hidden" name="id" value="<%= user._id %>">
+                                        <button class="text-red-600 hover:text-red-700 text-sm font-bold">Delete</button>
+                                    </form>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- Instructors List -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-100">
+                <div class="px-6 py-4 border-b border-slate-100">
+                    <h2 class="text-xl font-bold text-slate-800">Instructors</h2>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    <% instructors.forEach(instructor => { %>
+                        <div class="px-6 py-4">
+                            <p class="font-semibold text-slate-900"><%= instructor.name %></p>
+                            <p class="text-sm text-slate-500"><%= instructor.email %></p>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- Recent Courses -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-100">
+                <div class="px-6 py-4 border-b border-slate-100">
+                    <h2 class="text-xl font-bold text-slate-800">Courses Overview</h2>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    <% courses.forEach(course => { %>
+                        <div class="px-6 py-4">
+                            <p class="font-semibold text-slate-900"><%= course.title %></p>
+                            <p class="text-sm text-slate-500 italic">By <%= course.user ? course.user.name : 'Unknown' %></p>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- Audit Logs -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-100">
+                <div class="px-6 py-4 border-b border-slate-100">
+                    <h2 class="text-xl font-bold text-slate-800">System Activity</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50 text-slate-500 text-xs uppercase">
+                            <tr>
+                                <th class="px-6 py-3 font-bold">User</th>
+                                <th class="px-6 py-3 font-bold">Action</th>
+                                <th class="px-6 py-3 font-bold">Time</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm text-slate-600 divide-y divide-slate-100">
+                            <% audits.forEach(log => { %>
+                                <tr>
+                                    <td class="px-6 py-3 font-medium"><%= log.user ? log.user.name : 'System' %></td>
+                                    <td class="px-6 py-3"><%= log.action %></td>
+                                    <td class="px-6 py-3 text-slate-400"><%= new Date(log.createdAt).toLocaleString() %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

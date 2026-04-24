@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - Glaze</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen p-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-slate-900">Available Courses</h1>
+            <a href="/secure/user" class="text-indigo-600 font-semibold hover:underline">← Back to Dashboard</a>
+        </div>
+
+        <% if (courses && courses.length > 0) { %>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <% courses.forEach(course => { %>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex flex-col">
+                        <div class="h-48 bg-slate-200">
+                            <% if (course.thumbnail) { %>
+                                <img src="<%= course.thumbnail %>" alt="<%= course.title %>" class="w-full h-full object-cover">
+                            <% } %>
+                        </div>
+                        <div class="p-6 flex-grow">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-indigo-50 text-indigo-600 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider"><%= course.category || 'General' %></span>
+                                <p class="text-emerald-600 font-bold">$<%= course.price || 'Free' %></p>
+                            </div>
+                            <h2 class="text-xl font-bold text-slate-900 mb-2"><%= course.title %></h2>
+                            <p class="text-slate-500 text-sm line-clamp-3 mb-4"><%= course.description %></p>
+                        </div>
+                        <div class="p-6 pt-0 mt-auto">
+                            <form action="/course/addChoose" method="POST">
+                                <input type="hidden" name="courseId" value="<%= course._id %>">
+                                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 rounded-lg transition duration-200">Enroll Now</button>
+                            </form>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <div class="bg-white p-12 rounded-2xl border border-dashed border-slate-300 text-center">
+                <p class="text-slate-500">No courses are available at the moment. Check back later!</p>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Glaze</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* macOS-inspired light vibrant background */
+            background: radial-gradient(at 0% 0%, rgba(191, 219, 254, 0.5) 0, transparent 50%), 
+                        radial-gradient(at 100% 0%, rgba(254, 215, 170, 0.5) 0, transparent 50%), 
+                        radial-gradient(at 100% 100%, rgba(221, 214, 254, 0.5) 0, transparent 50%), 
+                        radial-gradient(at 0% 100%, rgba(254, 202, 202, 0.5) 0, transparent 50%),
+                        #f8fafc;
+            background-attachment: fixed;
+        }
+        .frosted-glass {
+            background-color: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        }
+        .mac-button-blue {
+            background-color: #007AFF;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6 text-slate-900">
+    <div class="frosted-glass p-10 rounded-3xl shadow-xl w-full max-w-md border border-slate-100">
+        <h2 class="text-3xl font-bold text-slate-900 mb-6 text-center tracking-tight">Create Account</h2>
+        <% if (typeof message !== 'undefined' && message) { %>
+            <div class="bg-red-50/50 backdrop-blur-sm border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded-r-lg" role="alert">
+                <p><%= message %></p>
+            </div>
+        <% } %>
+        <form action="/auth/register" method="POST" class="space-y-5">
+            <div>
+                <label class="block text-slate-700 text-sm font-semibold mb-2 ml-1" for="name">Full Name</label>
+                <input type="text" id="name" name="name" class="w-full px-4 py-2.5 bg-white/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="John Doe" required>
+            </div>
+            <div>
+                <label class="block text-slate-700 text-sm font-semibold mb-2 ml-1" for="email">Email Address</label>
+                <input type="email" id="email" name="email" class="w-full px-4 py-2.5 bg-white/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="john@example.com" required>
+            </div>
+            <div>
+                <label class="block text-slate-700 text-sm font-semibold mb-2 ml-1" for="password">Password</label>
+                <input type="password" id="password" name="password" class="w-full px-4 py-2.5 bg-white/50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="w-full mac-button-blue hover:opacity-90 text-white font-bold py-3.5 rounded-2xl transition duration-200 shadow-lg">Register</button>
+        </form>
+        <p class="text-center text-slate-500 text-sm mt-8">Already have an account? <a href="/auth/login" class="text-blue-600 font-semibold hover:underline transition-all">Login</a> | <a href="/"class='text-blue-600 font-semibold hover:underline transition-all'>Home</a></p>
+    </div>
+</body>
+</html>

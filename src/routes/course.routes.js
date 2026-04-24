@@ -1,0 +1,74 @@
+const router = require("express").Router();
+const courseController = require("../controllers/course.controller");
+const {
+  isAuthenticate,
+  isAdmin,
+  isUser,
+} = require("../middleware/auth.middleware");
+router.get(
+  "/add",
+  isAuthenticate,
+  isAdmin,
+  courseController.getAddCourse,
+);
+router.post(
+  "/add",
+  isAuthenticate,
+  isAdmin,
+  courseController.postAddCourse,
+);
+router.get(
+  "/editCourse/:id",
+  isAuthenticate,
+  isAdmin,
+  courseController.getEditCourse,
+);
+router.post(
+  "/editCourse",
+  isAuthenticate,
+  isAdmin,
+  courseController.postEditCourse,
+);
+router.post(
+  "/deleteCourse",
+  isAuthenticate,
+  isAdmin,
+  courseController.getDeleteCourse,
+);
+router.post(
+  "/restoreCourse",
+  isAuthenticate,
+  isAdmin,
+  courseController.restoreCourse,
+);
+router.get(
+  "/courseDetails/:id",
+  isAuthenticate,
+  isUser,
+  courseController.courseDetails,
+);
+router.get(
+  "/addChoose/:id",
+  isAuthenticate,
+  isUser,
+  courseController.getAddChoose,
+);
+router.post(
+  "/addChoose",
+  isAuthenticate,
+  isUser,
+  courseController.postAddChoose,
+);
+router.post(
+  "/deleteChoose",
+  isAuthenticate,
+  isUser,
+  courseController.deleteChoose,
+);
+router.get(
+  "/all",
+  isAuthenticate,
+  isUser,
+  courseController.getAllcourses,
+);
+module.exports = router;
